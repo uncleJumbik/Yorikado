@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Version>0.6.7-preview.1</Version>
+    <ApplicationIcon>../Yorikado/Assets/yorikado.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Yorikado.Core/Yorikado.Core.csproj" />
+    <Content Include="../../docs/mark.svg" Link="wwwroot/mark.svg" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../Yorikado/Assets/fonts/*" Link="wwwroot/fonts/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Remove="**/*.ybak*" />
+    <Content Remove="**/*.ybak*;**/operator.json;**/tariff.json;**/shifts.json*;**/station-*.json;**/stations.json;**/profiles/**" />
+    <Content Update="wwwroot/**/*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

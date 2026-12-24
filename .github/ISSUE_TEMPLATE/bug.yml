@@ -1,0 +1,50 @@
+name: Report a bug
+description: Help us reproduce a problem in Yorikado.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Reports are public. English and Russian are both welcome.
+        For a possible security issue, follow SECURITY.md and keep the details private.
+        Reproduce with fictional data. Omit guest codes, profiles, passwords, backups,
+        cookies, personal details and local paths. Crop screenshots before attaching them.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where did this happen?
+      options:
+        - Portable demo
+        - Guest window connected to the desk
+        - Operator desk or local server
+        - Backup and restore
+        - Building from source
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Windows and Yorikado versions
+      description: Include the ZIP version or commit. For desk issues, include the browser version.
+    validations:
+      required: true
+  - type: input
+    id: display
+    attributes:
+      label: Display and language
+      placeholder: 1920 × 1080, 125% scaling, windowed, RU
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Start with how you opened the app. For the local lab, mention the number of stations and the order of actions.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened and what did you expect?
+      description: Include the smallest relevant excerpt of a redacted error message if useful.
+    validations:
+      required: true

@@ -1,0 +1,49 @@
+YORIKADO  /  0.6.7-preview.1                         Windows x64
+
+Для демо откройте Yorikado Demo.exe в корне комплекта.
+Другой способ — выполните .\Yorikado.exe --demo из распакованной папки.
+Демо игнорирует overrides и имитирует запуск каждой игры и программы.
+В обычном режиме без флагов действуют локальные настройки и ярлыки EXE.
+Нажмите «По коду» и введите 070707 или используйте кнопку демо-кода.
+
+Для стойки запустите .\Yorikado.exe --station 07 --windowed.
+Нужен сервер на 127.0.0.1:5077. Действует только код со стойки.
+Временем управляет оператор. Запуск по умолчанию выключен.
+Список для каждой станции описан в APPLICATIONS.txt в корне комплекта.
+Для пары 07 и 08 нужны отдельные профили по инструкции DESK.txt.
+При потере связи дождитесь автоматического восстановления.
+
+F11        Окно или полный экран
+Ctrl+F     Поиск игр
+Esc        Назад или закрыть диалог
+Alt+F4     Закрыть приложение
+
+Платежи, заказы, настройки оборудования
+и вызовы персонала имитируются. Данные гостя хранятся в памяти.
+Не вводите настоящие пароли или личные данные.
+
+--------------------------------------------------------------------------
+
+Open Yorikado Demo.exe at the top level of the bundle.
+Alternatively, run .\Yorikado.exe --demo from the extracted folder.
+Demo mode ignores overrides and simulates every game and app launch.
+Local settings and EXE mappings apply in normal mode without flags.
+Click RU below the login form for English. Choose By code and enter 070707
+or select Use demo code.
+
+To join the local desk, run .\Yorikado.exe --station 07 --windowed.
+The server must be running on 127.0.0.1:5077. Use the desk code.
+Only the operator can extend or end the visit from the desk UI.
+The client reconnects automatically. Launching is off by default.
+See APPLICATIONS.txt in the full bundle for local lists. Paired stations
+require their own profiles. See DESK.txt in the bundle root.
+
+F11        Toggle fullscreen
+Ctrl+F     Find a game
+Esc        Go back or close the dialog
+Alt+F4     Quit
+
+Offline demo. No games are included. Purchases, devices and staff requests
+are simulated. Do not enter real credentials or personal information.
+
+MIT license in LICENSE. Manrope license in Assets/fonts/OFL.txt.

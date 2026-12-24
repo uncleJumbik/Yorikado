@@ -1,0 +1,43 @@
+Yorikado | Third-party software and materials
+
+Paths below are relative to the root of the Windows x64 bundle.
+Keep the license and notice files with the components they describe.
+
+.NET 10.0.16
+
+Both Client and Server include the .NET runtime. The client also includes
+Windows Desktop (WPF). The server also includes ASP.NET Core. The runtime
+packages identify Microsoft as the author and specify the MIT license.
+Their license texts credit the .NET Foundation and Contributors. Individual
+components have additional notices in the files listed below.
+
+  Client and Server
+    licenses/Microsoft.NETCore.App.Runtime.win-x64/LICENSE.TXT
+    licenses/Microsoft.NETCore.App.Runtime.win-x64/THIRD-PARTY-NOTICES.TXT
+
+  Client
+    licenses/Microsoft.WindowsDesktop.App.Runtime.win-x64/LICENSE
+
+  Server
+    licenses/Microsoft.AspNetCore.App.Runtime.win-x64/LICENSE.txt
+    licenses/Microsoft.AspNetCore.App.Runtime.win-x64/THIRD-PARTY-NOTICES.TXT
+
+Manrope
+
+Copyright 2018 The Manrope Project Authors (https://github.com/googlefonts/manrope)
+
+The client and the web interface include static instances of Manrope
+at weights 500, 600, 700 and 800. The SIL Open Font License 1.1 and the
+copyright notice accompany both copies.
+
+  Client/Assets/fonts/OFL.txt
+  Server/wwwroot/fonts/OFL.txt
+
+Illustrations and product names
+
+The demo uses fictional game entries and illustrations generated for
+Yorikado with OpenAI image generation. No exclusivity is claimed.
+The catalog refers to third-party products by name for search and local
+shortcuts. The games and third-party apps are supplied separately by their
+respective publishers. Product names and trademarks belong to their
+respective owners. No affiliation or endorsement is implied.

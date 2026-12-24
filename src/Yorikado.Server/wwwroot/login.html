@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yorikado · Вход оператора</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/login.js"></script>
+</head>
+<body data-view="login">
+  <header>
+    <div class="brand"><img src="/mark.svg" alt="" width="42" height="42">Yorikado</div>
+    <span class="role">Стойка</span>
+  </header>
+  <main class="guest">
+    <h1>Вход оператора</h1>
+    <form id="login" method="post" action="/api/auth/login">
+      <label for="password">Пароль стойки</label>
+      <input id="password" type="password" autocomplete="current-password" maxlength="128" required autofocus>
+      <button type="submit" id="sign-in">Войти</button>
+      <p role="alert" id="feedback"></p>
+    </form>
+  </main>
+</body>
+</html>

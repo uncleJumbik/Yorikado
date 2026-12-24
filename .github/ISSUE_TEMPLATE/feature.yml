@@ -1,0 +1,23 @@
+name: Suggest a feature
+description: Tell us how Yorikado could work better for players or clubs.
+title: "[Feature] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        English and Russian are both welcome. Use fictional examples and keep club and guest details private.
+        For a possible security issue, use SECURITY.md instead of a public feature request.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Who would use this and what are they trying to do?
+      description: Describe a specific situation and how you handle it today.
+    validations:
+      required: true
+  - type: textarea
+    id: experience
+    attributes:
+      label: How should this work?
+      description: A short example of the interaction and its outcome is enough.
+    validations:
+      required: true

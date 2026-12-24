@@ -1,0 +1,103 @@
+YORIKADO  /  0.6.7-preview.1                       Windows x64
+Подробный пример с тарифом, сменой и переносом
+
+Если вы впервые открыли комплект, начните со START.txt. Для быстрого
+запуска пары следуйте DESK.txt. Ниже отдельный, более длинный сценарий.
+
+Ниже сохранён пример для 07 и 08. Для отдельной локальной репетиции
+с пятью станциями на этом же ПК откройте REHEARSAL.txt и используйте
+свежий каталог данных. Оба варианта работают только через 127.0.0.1.
+
+Распакуйте комплект целиком. В корне распакованной папки откройте
+PowerShell. Создайте новый тестовый каталог, сохраните его путь
+и дважды введите свой пароль оператора (12–128 символов, ввод скрыт).
+
+  $data = Join-Path $env:TEMP ('yorikado-' + [guid]::NewGuid())
+  $data
+  .\Server\Yorikado.Server.exe --setup-operator --data-dir "$data"
+
+Для двух станций один раз выполните настройку при остановленном
+сервере. Дождитесь сообщения о создании двух профилей.
+
+  .\Server\Yorikado.Server.exe --setup-stations --data-dir "$data"
+
+Запустите два гостевых окна и сервер из той же консоли. До появления
+сервера гость увидит статус отсутствия связи.
+
+  .\Client\Yorikado.exe --windowed --station 07 --station-profile "$data\profiles\station-07.json"
+  .\Client\Yorikado.exe --windowed --station 08 --station-profile "$data\profiles\station-08.json"
+  .\Server\Yorikado.Server.exe --data-dir "$data"
+
+Войдите на http://127.0.0.1:5077/. Откройте «Начать смену» в шапке
+и нажмите «Начать смену» в окне. Закройте окно отчёта кнопкой
+«Закрыть». Выберите 07 вверху страницы, выдайте час,
+введите код в окне 07. На 08 выдайте два часа. Сумма указана над
+кнопкой подтверждения. Код гостя действует пять минут.
+
+Нажмите «Тестовый» вверху страницы. Укажите 241,50 ₽ в час вместо 180 ₽.
+Ставка общая для обеих станций. Продлите 08 на 30 минут. Откройте
+«Операции» у журнала. Выдача на 08 сохранит сумму 360 ₽, а новое
+продление составит 120,75 ₽. Все суммы тестовые, списаний нет.
+Откройте «Смена №1» и сверьте 3 операции на 210 минут и 660,75 ₽.
+Выберите «Завершить смену» и подтвердите итог. Активные гости
+продолжат сеансы с прежними сроками. Итог останется доступен
+через «Смена закрыта». Чтобы открыть следующую, нажмите
+«Начать смену». «Выйти» завершает только вход оператора.
+
+Считаются подтверждённые в смене выдачи и продления. Выдача
+остаётся в отчёте при отмене или истечении кода. Операции до
+первой смены и между сменами видны в отчёте «Вне смен».
+Записям без цены суммы не присваиваются.
+
+Для резервной копии и переноса с 0.6.3–0.6.4 см. BACKUP.txt в этой папке.
+Остановите сервер. Восстанавливайте только в новый каталог. Задайте
+новый пароль оператора и используйте новые профили из копии.
+
+Для обновления стенда 0.6.0–0.6.2 сначала остановите сервер
+и скопируйте весь тестовый каталог в новую папку. Укажите её
+в $data. Не повторяйте настройку. Сохраняйте shifts.json вместе
+с файлами станций и тарифом. Для отката используйте исходный
+каталог и прежний архив.
+
+Ctrl+C останавливает сервер. Для восстановления повторите последнюю
+команду запуска сервера с прежним $data и войдите на стойку заново.
+Гостевые окна переподключаются сами. Время идёт и при остановке.
+Сохраните папку данных и профили в закрытом месте. Не публикуйте их.
+
+Для одной станции используйте свежий каталог, задайте только пароль
+оператора и пропустите --setup-stations. Команды для такого запуска
+
+  .\Client\Yorikado.exe --windowed --station 07
+  .\Server\Yorikado.Server.exe --data-dir "$data"
+
+В активном визите откройте «Приложения». По умолчанию все ярлыки
+отключены. Локальный список каждого места описан в APPLICATIONS.txt.
+Стойка не запускает программы. Конец визита не закрывает уже открытые
+программы и не очищает их данные.
+
+Автономное демо работает отдельно через .\Client\Yorikado.exe --demo.
+Стенд рассчитан на доверенный компьютер и вымышленные данные. Здесь
+нет сети клуба, защиты рабочего стола, кассы и встроенных игр.
+
+---------------------------------------------------------------------
+
+For a five-station local rehearsal see REHEARSAL.txt.
+Extract the bundle. Run the PowerShell commands above from its root.
+Use a fresh private directory and choose a unique operator password
+twice. Run --setup-stations once for the pair. Keep the two separate
+profile files private. Start both Windows clients and the server.
+Sign in at http://127.0.0.1:5077/. Choose «Начать смену» and confirm
+to start a shift. Dismiss the report. Select a station in the header, issue
+time and redeem the code in its matching window. Restart the server
+with the same directory and sign in again to recover both visits.
+For legacy single-station mode skip --setup-stations in a new directory.
+The test hourly rate applies to future confirmations only. The local
+operations list keeps the original amounts. No money changes hands.
+Open the shift report in the header. Only issues and extensions
+confirmed during a shift count toward its total. Closing a shift
+preserves guest deadlines. Older priced entries appear under «Вне смен».
+See APPLICATIONS.txt for optional per-station app lists, off by default.
+Read BACKUP.txt for offline backup, verification and recovery.
+Single-PC testing only. The standalone demo still works without a server.
+
+MIT license in LICENSE. Manrope license in Client\Assets\fonts\OFL.txt.

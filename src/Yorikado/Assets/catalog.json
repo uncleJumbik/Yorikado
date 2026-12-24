@@ -1,0 +1,126 @@
+{
+  "games": [
+    {
+      "id": "breach",
+      "name": "Breach 07",
+      "category": "shooters",
+      "logo": "B R E A C H",
+      "aliases": "CS2|КС2|брич",
+      "hours": 96
+    },
+    {
+      "id": "kirisame",
+      "name": "Kirisame",
+      "category": "shooters",
+      "logo": "KIRISAME",
+      "aliases": "кирисамэ|кирисаме",
+      "hours": 128
+    },
+    {
+      "id": "ember",
+      "name": "Emberfall",
+      "category": "moba",
+      "logo": "EMBERFALL",
+      "aliases": "дота|dota",
+      "hours": 74
+    },
+    {
+      "id": "nocturne",
+      "name": "Nocturne",
+      "category": "moba",
+      "logo": "NOCTURNE",
+      "aliases": "нуар",
+      "hours": 60
+    },
+    {
+      "id": "velocity",
+      "name": "Velocity",
+      "category": "racing",
+      "logo": "VELOCITY",
+      "aliases": "гонки",
+      "hours": 54
+    },
+    {
+      "id": "sprout",
+      "name": "Sprout",
+      "category": "adventure",
+      "logo": "Sprout",
+      "aliases": "лес",
+      "hours": 41
+    },
+    {
+      "id": "district",
+      "name": "District 86",
+      "category": "shooters",
+      "logo": "DISTRICT 86",
+      "aliases": "GTA 5|город",
+      "hours": 40
+    },
+    {
+      "id": "eclipse",
+      "name": "Eclipse",
+      "category": "adventure",
+      "logo": "ECLIPSE",
+      "aliases": "эклипс",
+      "hours": 36
+    },
+    {
+      "id": "orbit",
+      "name": "Low Orbit",
+      "category": "adventure",
+      "logo": "LOW ORBIT",
+      "aliases": "космос",
+      "hours": 29
+    },
+    {
+      "id": "tide",
+      "name": "Black Tide",
+      "category": "adventure",
+      "logo": "BLACK TIDE",
+      "aliases": "пираты",
+      "hours": 22
+    },
+    {
+      "id": "frost",
+      "name": "Frostveil",
+      "category": "moba",
+      "logo": "FROSTVEIL",
+      "aliases": "лед",
+      "hours": 19
+    },
+    {
+      "id": "steel",
+      "name": "Steel Riot",
+      "category": "shooters",
+      "logo": "STEEL RIOT",
+      "aliases": "мех",
+      "hours": 18
+    }
+  ],
+  "apps": [
+    "Discord",
+    "Steam",
+    "Telegram",
+    "Chrome"
+  ],
+  "level": 12,
+  "xp": 700,
+  "nextLevel": 1000,
+  "visits": [
+    {
+      "day": 20,
+      "pc": "07",
+      "minutes": 195
+    },
+    {
+      "day": 18,
+      "pc": "12",
+      "minutes": 150
+    },
+    {
+      "day": 15,
+      "pc": "03",
+      "minutes": 240
+    }
+  ]
+}

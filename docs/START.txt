@@ -1,0 +1,45 @@
+Yorikado   /   Windows x64                                        0.6.7-preview.1
+
+ДЕМО   •   ПК 07
+
+1. Распакуйте весь ZIP в новую папку. Откройте Yorikado Demo.exe рядом с этим файлом.
+2. Главная ПК 07 откроется сразу. В демо уже есть вымышленный гость.
+3. Откройте библиотеку и выберите игру. Запуск имитируется. Попробуйте заказать
+   колу с чизбургером в баре и продлить сеанс на час. На счёте останется 300 ₽.
+4. Для выхода из сеанса нажмите «Завершить» и подтвердите. Alt+F4 закроет окно.
+   Чтобы войти снова, выберите «По коду» и введите 070707.
+
+F11 меняет размер окна. Ctrl+F открывает поиск. Esc возвращает назад.
+Демо работает без сервера, интернета, установленных игр и отдельной установки .NET.
+Все суммы учебные. Используйте вымышленные данные. При закрытии окна всё сбросится.
+
+Не переносите EXE отдельно. Если не хватает файла, распакуйте весь архив заново.
+Если Windows блокирует запуск, проверьте источник архива. Не отключайте защиту.
+Чтобы начать с экрана входа, выполните в PowerShell из корня комплекта
+
+  .\Client\Yorikado.exe --demo --windowed
+
+При прямом запуске Client\Yorikado.exe без --demo могут действовать локальные ярлыки.
+
+ЛОКАЛЬНЫЙ СТЕНД
+
+DESK.txt          Два гостевых окна и стойка на одном ПК
+STATIONS.txt      Настройка профилей и перенос тестового стенда
+BACKUP.txt        Копия и восстановление в новую папку
+REHEARSAL.txt     Проверка пяти мест на одном компьютере
+APPLICATIONS.txt  Локальный список программ, по умолчанию пуст
+THIRD-PARTY.txt   Компоненты, графика и лицензии
+
+ENGLISH   •   OFFLINE DEMO
+
+Extract the entire ZIP. Double-click Yorikado Demo.exe next to this file.
+You start on the home screen. To try sign-in, sign out, select By code and
+enter 070707. The language switch is below the login form.
+The demo simulates every launch. Try buying a cola and a
+cheeseburger, then add an hour. You should have 300 ₽ left.
+
+F11 toggles fullscreen. Ctrl+F opens search. Esc goes back. Alt+F4 quits.
+Keep Client and Server in place. No separate .NET installation is needed.
+If a file is missing, extract the full archive again. Keep Windows security on.
+For the optional local desk and two guest windows on this PC, see DESK.txt.
+Use synthetic data only. This preview does not accept payments.

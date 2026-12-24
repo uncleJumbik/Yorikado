@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Yorikado.Core/Yorikado.Core.csproj" />
+    <Project Path="src/Yorikado/Yorikado.csproj" />
+    <Project Path="src/Yorikado.Demo/Yorikado.Demo.csproj" />
+    <Project Path="src/Yorikado.Server/Yorikado.Server.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Yorikado.LaunchStub/Yorikado.LaunchStub.csproj" />
+    <Project Path="tests/Yorikado.Server.Tests/Yorikado.Server.Tests.csproj" />
+    <Project Path="tests/Yorikado.Tests/Yorikado.Tests.csproj" />
+  </Folder>
+</Solution>

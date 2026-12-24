@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yorikado · Стойка</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/client.js"></script>
+</head>
+<body data-view="desk" data-mode="{{mode}}" data-station="{{station}}">
+  <header>
+    <div class="brand"><img src="/mark.svg" alt="" width="42" height="42">Yorikado</div>
+    <span class="role">Стойка</span>
+    <button id="open-shift" type="button" class="inline-action" aria-haspopup="dialog" disabled>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <span id="shift-label">Смена</span>
+    </button>
+    <span id="connection" role="status">Подключение…</span>
+    <label class="picker">Станция
+      <select id="station-select" aria-label="Станция">
+        {{options}}
+      </select>
+    </label>
+    <a target="_blank" rel="noopener" href="/station/07">Открыть станцию
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg>
+    </a>
+    <button type="button" class="secondary" id="sign-out">Выйти</button>
+  </header>
+  <main>
+    <div class="heading">
+      <h1>Станция {{station}}</h1>
+      <span id="phase" role="status"></span>
+      <button id="edit-tariff" type="button" class="inline-action" aria-label="Изменить тестовый тариф" disabled>
+        <span id="rate-label"></span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5 4 4M4 16 17 3a2.83 2.83 0 0 1 4 4L8 20l-5 1Z"/></svg>
+      </button>
+    </div>
+    <div class="columns">
+      <section>
+        <div id="issued" hidden>
+          <h2>Код для входа</h2>
+          <div class="digits" id="issued-code"></div>
+          <p>Действует ещё <span data-countdown></span> · <span data-minutes></span> мин игры</p>
+        </div>
+        <div id="active" hidden>
+          <h2>Осталось времени</h2>
+          <div class="digits" data-countdown></div>
+          <p>Окончание в <span data-deadline></span></p>
+        </div>
+        <form id="duration" hidden>
+          <h2 id="action-title">Выдать время</h2>
+          <fieldset id="choices" aria-labelledby="action-title">
+            <label><input type="radio" name="minutes" value="30">30 мин</label>
+            <label><input type="radio" name="minutes" value="60" checked>1 час</label>
+            <label><input type="radio" name="minutes" value="120">2 часа</label>
+            <label><input type="radio" name="minutes" value="180">3 часа</label>
+          </fieldset>
+          <div id="quote" role="status" aria-live="polite">
+            <span id="quote-duration"></span>
+            <strong id="quote-amount"></strong>
+          </div>
+          <button type="submit" id="apply" disabled>Выдать код</button>
+          <p id="hint">Время начнётся после ввода кода на станции.</p>
+        </form>
+        <button type="button" class="secondary" id="end" hidden>Завершить сеанс</button>
+      </section>
+      <section class="log">
+        <div class="log-heading">
+          <h2>Журнал</h2>
+          <button id="open-operations" type="button" class="inline-action" disabled>Операции
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+          </button>
+        </div>
+        <ol id="events"></ol>
+      </section>
+    </div>
+    <dialog aria-labelledby="question">
+      <h2 id="question"></h2>
+      <p id="consequence"></p>
+      <div class="dialog-actions">
+        <button class="secondary" id="cancel" autofocus>Назад</button>
+        <button id="confirm">Завершить</button>
+      </div>
+    </dialog>
+    <dialog id="tariff-dialog" aria-labelledby="tariff-title">
+      <form id="tariff-form">
+        <h2 id="tariff-title">Тестовый тариф</h2>
+        <p id="tariff-scope"></p>
+        <label for="hourly-price">Цена за час, ₽</label>
+        <input id="hourly-price" type="text" inputmode="decimal" autocomplete="off" maxlength="12" required aria-describedby="price-help rate-error">
+        <p id="price-help">Новая цена действует только для будущих выдач и продлений. Деньги не списываются.</p>
+        <p id="rate-error" role="alert"></p>
+        <div class="dialog-actions">
+          <button class="secondary" id="cancel-tariff" type="button">Отмена</button>
+          <button id="save-tariff" type="submit">Сохранить</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="operations-dialog" aria-labelledby="operations-title">
+      <div class="log-heading">
+        <h2 id="operations-title">Операции · ПК {{station}}</h2>
+        <button id="close-operations" type="button" class="inline-action" autofocus>Закрыть</button>
+      </div>
+      <p>Подтверждённые расчёты по тестовому тарифу. Без списаний.</p>
+      <p id="operations-status" role="status"></p>
+      <ol id="operations-list"></ol>
+    </dialog>
+    <dialog id="shift-dialog" aria-labelledby="shift-heading">
+      <div class="log-heading">
+        <h2 id="shift-heading">Смена</h2>
+        <button id="dismiss-shift" type="button" class="inline-action" autofocus>Закрыть</button>
+      </div>
+      <div id="shift-body" hidden>
+        <div class="shift-period">
+          <select id="shift-period" aria-label="Выбрать отчёт"></select>
+          <span id="shift-time"></span>
+        </div>
+        <p id="shift-intro">Начните смену, чтобы отдельно учитывать подтверждённые выдачи и продления. Сроки гостевых сеансов останутся прежними.</p>
+        <div id="shift-report" hidden>
+          <table aria-label="Расчётное время и суммы по станциям">
+            <thead><tr><th scope="col">ПК</th><th scope="col">Выдачи</th><th scope="col">Продления</th><th scope="col">Всего</th></tr></thead>
+            <tbody id="shift-rows"></tbody>
+            <tfoot id="shift-totals"></tfoot>
+          </table>
+          <details id="shift-detail">
+            <summary>Состав отчёта</summary>
+            <ol id="shift-entries"></ol>
+          </details>
+        </div>
+        <p id="shift-scope"></p>
+        <div class="dialog-actions" id="shift-actions">
+          <button type="button" id="start-shift" hidden>Начать смену</button>
+          <button type="button" id="end-shift" hidden>Завершить смену</button>
+        </div>
+        <div id="shift-confirm" hidden>
+          <h3 id="shift-question"></h3>
+          <p>Итог станет окончательным. Гостевые сеансы продолжатся до прежнего времени. Новые операции пойдут вне смены.</p>
+          <div class="dialog-actions">
+            <button type="button" class="secondary" id="cancel-shift">Назад</button>
+            <button type="button" id="confirm-shift">Завершить</button>
+          </div>
+        </div>
+      </div>
+      <p role="status" id="shift-message"></p>
+      <button type="button" class="secondary" id="retry-shift" hidden>Обновить отчёт</button>
+    </dialog>
+    <p id="feedback" role="alert"></p>
+  </main>
+</body>
+</html>

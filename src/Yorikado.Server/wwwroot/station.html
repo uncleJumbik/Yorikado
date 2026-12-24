@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yorikado · Станция 07</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/client.js"></script>
+</head>
+<body data-view="station">
+  <header>
+    <div class="brand"><img src="/mark.svg" alt="" width="42" height="42">Yorikado</div>
+    <span class="role">Станция 07</span>
+    <span id="connection" role="status">Подключение…</span>
+  </header>
+  <main class="guest">
+    <h1>Станция 07</h1>
+    <section id="free" hidden>
+      <h2>Станция свободна</h2>
+      <p>Попросите код для входа на стойке.</p>
+    </section>
+    <section id="issued" hidden>
+      <form id="redeem" autocomplete="off">
+        <label for="code">Введите код со стойки</label>
+        <input id="code" name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required
+          placeholder="000000" aria-describedby="code-hint">
+        <button id="apply" disabled>Начать сеанс</button>
+        <p id="code-hint">Код действует ещё <span data-countdown></span> · <span data-minutes></span> мин игры</p>
+      </form>
+    </section>
+    <section id="active" hidden>
+      <h2>Осталось времени</h2>
+      <div class="digits" data-countdown></div>
+      <p>Окончание в <span data-deadline></span></p>
+    </section>
+    <p id="feedback" role="alert"></p>
+  </main>
+</body>
+</html>

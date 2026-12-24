@@ -1,0 +1,59 @@
+name: Windows
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: powershell
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+      DOTNET_NOLOGO: '1'
+      SDK_VERSION: '10.0.405'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Check Russian and English resources
+        run: .\.github\check-locales.ps1
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ env.SDK_VERSION }}
+
+      - name: Select the preview SDK on this runner
+        run: |
+          # A hosted runner can have several SDK versions on PATH.
+          if (!(Test-Path -LiteralPath 'global.json')) {
+            @{ sdk = @{ version = $env:SDK_VERSION; rollForward = 'disable' } } |
+              ConvertTo-Json | Set-Content -LiteralPath 'global.json' -Encoding ASCII
+          }
+          $version = dotnet --version
+          if ($LASTEXITCODE -or $version -ne $env:SDK_VERSION) { throw "Expected .NET SDK $env:SDK_VERSION" }
+
+      - name: Build, test and verify the unpacked Windows x64 kit
+        run: .\tools\Build-StationWpf.ps1
+
+      - name: Check seven guest screens in each language
+        run: |
+          .\tools\VisualChecks.ps1
+          $views = '01-login', '02-home', '03-library', '04-profile', '05-bar', '06-settings', '07-extend'
+          foreach ($dir in 'artifacts/screens', 'artifacts/en') {
+            foreach ($view in $views) {
+              if (!(Test-Path -LiteralPath "$dir/$view.png" -PathType Leaf)) { throw "Missing $dir/$view.png" }
+            }
+          }

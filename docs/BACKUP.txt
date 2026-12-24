@@ -1,0 +1,115 @@
+YORIKADO  /  0.6.7-preview.1                  Резервная копия и восстановление
+
+Для тестового стенда на одном компьютере Windows x64. Работайте
+только с вымышленными данными и собственной доверенной копией.
+
+ПОДГОТОВКА
+
+1. Запишите для сверки ставку, номера и состояние смен, суммы, число
+   операций и сроки на 07 и 08. Не записывайте коды и пароли.
+2. Закройте окна станций и остановите сервер сочетанием Ctrl+C.
+   Не завершайте визиты, если хотите проверить сохранение времени.
+3. Откройте PowerShell в корне распакованного комплекта 0.6.7-preview.1.
+   В $data должен быть путь к ОСТАНОВЛЕННОМУ тестовому каталогу.
+   Если открыли новую консоль, укажите свой сохранённый путь.
+   Сервер должен был сохранить station-07.json. В одиночном режиме
+   до первой выдачи такого файла может ещё не быть.
+4. Выберите закрытое локальное место с доступом только у владельца
+   стенда. Пример создаёт отдельную папку под вашим LOCALAPPDATA.
+   Программа не меняет права Windows. Избегайте общих и облачных папок.
+
+КОПИЯ И ПРОВЕРКА
+
+Выполняйте по порядку. При ошибке остановитесь. Все три команды
+работают без запуска сервера. Для проверки файла позднее достаточно
+вновь задать $server и $copy и выполнить команду --verify-backup.
+
+  $server = '.\Server\Yorikado.Server.exe'
+  if (!(Test-Path -LiteralPath $server)) { $server = '.\Yorikado.Server.exe' }
+  if (!$data -or !(Test-Path -LiteralPath $data -PathType Container)) { throw 'Set $data to your stopped test directory' }
+  $vault = Join-Path $env:LOCALAPPDATA ('Yorikado-Lab-' + [guid]::NewGuid())
+  [void](New-Item -ItemType Directory -Path $vault -ErrorAction Stop)
+  $copy = Join-Path $vault 'test.ybak'
+  $new = Join-Path $vault 'restored'
+  $copy
+  $new
+  & $server --backup "$copy" --data-dir "$data"
+  if ($LASTEXITCODE) { throw 'Backup failed' }
+  & $server --verify-backup "$copy"
+  if ($LASTEXITCODE) { throw 'Verification failed' }
+
+ВОССТАНОВЛЕНИЕ
+
+Используйте отсутствующий путь $new. Не создавайте эту папку заранее.
+Команда не заменяет архив или каталог, даже пустой. При повторной
+проверке укажите новое имя. Не размещайте результат внутри исходника.
+
+  & $server --restore "$copy" --data-dir "$new"
+  if ($LASTEXITCODE) { throw 'Restore failed' }
+  & $server --setup-operator --data-dir "$new"
+  if ($LASTEXITCODE) { throw 'Operator setup failed' }
+
+Дважды введите новый тестовый пароль оператора. До этого сервер
+не запустится. Для каждого включённого ПК в режиме с профилями
+уже создан новый профиль. Для расширенного списка используйте
+команды из REHEARSAL.txt полного комплекта с путём $new вместо $data.
+Не выполняйте --setup-stations. Для 07 и 08 в полном комплекте
+
+  .\Client\Yorikado.exe --windowed --station 07 --station-profile "$new\profiles\station-07.json"
+  .\Client\Yorikado.exe --windowed --station 08 --station-profile "$new\profiles\station-08.json"
+
+Для одиночного режима без профиля запустите только одно окно
+
+  .\Client\Yorikado.exe --windowed --station 07
+
+Запустите сервер с новой папкой. Для серверного комплекта в одиночном
+режиме используйте гостевую страницу из START.txt вместо WPF.
+
+  & $server --data-dir "$new"
+
+СВЕРКА
+
+Войдите на http://127.0.0.1:5077/ с новым паролем. Сравните ставку,
+«Операции» каждого ПК, итог и состав закрытой смены, номер и строки
+открытой смены, расчёты «Вне смен». Проверьте часы в окнах гостей.
+Прежние сроки сохранены. Время остановки входит в сеанс, просроченные
+коды и визиты закончатся при первом обращении. Перезапустите сервер
+с $new, войдите заново и сравните данные до новых выдач.
+
+Переносятся состояния всех настроенных станций, квитанции повторов,
+расчёты, журнал последних событий, изменённый тариф и границы смен.
+Пароли, оператор, профили, настройки доступа, сеансы браузера, токены,
+игры, локальные ярлыки и данные демо в копию не входят.
+
+Станция 07 и пара 07/08 используют прежний формат 1. Для остальных
+списков используется формат 2, который сохраняет точные номера.
+Восстанавливайте такие копии с помощью версии 0.6.7-preview.1.
+
+Файл .ybak НЕ ЗАШИФРОВАН. В нём могут оставаться данные визитов и ещё
+действующие коды. Защищайте его как папку данных. Не публикуйте его,
+не прикладывайте к отчёту и не отправляйте в Git. Проверка структуры
+и SHA-256 обнаруживает повреждение. Подлинность автора не проверяется.
+Используйте только собственные доверенные файлы.
+
+При несовпадении остановите новый экземпляр. Исходная папка и старый
+комплект остаются для возврата. Не смешивайте файлы двух экземпляров.
+Изменения после создания снимка в него не попадут.
+
+---------------------------------------------------------------------
+
+Offline test recovery, version 0.6.7-preview.1
+
+Stop the old server. Set $data to the synthetic source directory. Use
+the commands above in order. Only local disk paths are supported.
+Choose a private location and unused names for the .ybak file and
+the restored directory. Do not pre-create the destination. Check each
+exit code. Do not proceed after an error. Verification checks the file
+set, version, lengths, SHA-256 and internal data consistency.
+
+The backup is unencrypted and may contain visit records and valid
+guest codes. Keep it private and use only trusted copies. The operator
+and device credentials are excluded. Set up a new operator and use
+the fresh profiles for each enrolled station. Do not repeat station setup.
+For single mode, start 07 without a profile. Check the original guest
+deadlines, rate, both histories and all shift totals before new work.
+Offline time counts. Keep the original folder for a separate rollback.
